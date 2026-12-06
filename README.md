@@ -1,23 +1,28 @@
 # ForgeOS
 
-Digital Transformation Platform (Industrial IoT, smart manufacturing, asset management, FinTech, AI) on AWS.
-Monorepo layout; it can be pushed to GitHub as-is when the repository exists.
+> From machine sensor to paid invoice: one platform for smart maintenance companies.
 
-```
-forgeos/
-├── docs/                 Architecture, roadmap, ADRs, runbooks, interview prep
-├── src/
-│   ├── dotnet/           .NET 10 modular monolith: Tenancy, Assets, Maintenance, Finance, Alerts
-│   ├── go/               Edge agent + telemetry ingestion
-│   ├── python/           AI service: anomaly detection, RAG assistant
-│   └── contracts/        Event and API contracts shared across languages
-├── web/portal/           Angular portal
-├── deploy/local/         Docker Compose for local-first development ($0)
-├── infra/terraform/      AWS infrastructure (Phase 4)
-├── .github/workflows/    CI/CD with OIDC
-├── scripts/              Developer helpers
-└── tests/e2e/            Cross-service scenarios
-```
+## The problem
+Small maintenance companies track machines, repairs and invoices in Excel and WhatsApp. Breakdowns are found too late, and billing is slow and error-prone.
 
-Each folder's README says what belongs there and which phase fills it.
-Language rule: .NET = business rules and money, Go = data pipes, Python = intelligence, TypeScript = UI only.
+## Who it's for
+- Technicians who fix machines
+- Maintenance managers who plan work
+- Finance staff who send GST invoices
+- Factory clients who own the machines
+
+## What it does
+ForgeOS connects machine sensor data to alerts, work orders and invoices in one multi-tenant platform.
+- Live telemetry from machines (MQTT)
+- Smart alerts when something goes wrong
+- Work orders for technicians
+- GST invoices and payments
+- AI assistant for maintenance questions
+
+## Tech stack
+.NET 10 · Go · Python · Angular · PostgreSQL · AWS · Terraform · GitHub Actions
+
+## Status
+Phase 0: Foundations (in progress). See [ADRs](adr/).
+
+## Repository layout
