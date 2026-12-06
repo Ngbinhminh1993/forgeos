@@ -1,0 +1,11 @@
+# ForgeOS
+docs/
+scripts/docs-gen/
+~$*
+.env
+.terraform/
+*.tfstate*
+.venv/
+__pycache__/
+node_modules/
+dist/
