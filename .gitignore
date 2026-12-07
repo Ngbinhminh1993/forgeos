@@ -9,3 +9,10 @@ scripts/docs-gen/
 __pycache__/
 node_modules/
 dist/
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+TestResults/

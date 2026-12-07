@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ForgeOS.Host/ForgeOS.Host.csproj" />
+  <Project Path="ForgeOS.SharedKernel/ForgeOS.SharedKernel.csproj" />
+</Solution>
