@@ -4,7 +4,7 @@
 Accepted (2026-12-06)
 
 ## Context
-- (Why we need to decide: team size, time, budget, number of modules)
+- One developer, about 1 hour a day, 5 business modules to build.
 - Self-funded AWS, so cost must stay low.
 
 ## Decision
