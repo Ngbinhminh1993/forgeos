@@ -14,5 +14,5 @@ Accepted (2026-12-06)
 
 ## Consequences
 - Good: one app to build, test, deploy and debug. Low cost. Fast to change.
-- Bad: everything deploys together, and keeping the modules separate needs discipline.
+- Bad: everything deploys together, and keeping the modules separate needs discipline. 
 - When to revisit: if one module needs to scale on its own, or a team grows around it, split it into a service.
