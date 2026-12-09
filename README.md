@@ -1,5 +1,5 @@
 # ForgeOS
-
+[![CI](https://github.com/Ngbinhminh1993/forgeos/actions/workflows/ci.yml/badge.svg)](https://github.com/Ngbinhminh1993/forgeos/actions/workflows/ci.yml)
 > From machine sensor to paid invoice: one platform for smart maintenance companies.
 
 ## The problem
