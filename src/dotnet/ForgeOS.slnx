@@ -1,4 +1,11 @@
 <Solution>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Tenancy/">
+    <Project Path="Modules/Tenancy/ForgeOS.Modules.Tenancy/ForgeOS.Modules.Tenancy.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ForgeOS.Modules.Tenancy.Tests/ForgeOS.Modules.Tenancy.Tests.csproj" />
+  </Folder>
   <Project Path="ForgeOS.Host/ForgeOS.Host.csproj" />
   <Project Path="ForgeOS.SharedKernel/ForgeOS.SharedKernel.csproj" />
 </Solution>
