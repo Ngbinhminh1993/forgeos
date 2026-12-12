@@ -23,6 +23,6 @@ ForgeOS connects machine sensor data to alerts, work orders and invoices in one 
 .NET 10 · Go · Python · Angular · PostgreSQL · AWS · Terraform · GitHub Actions
 
 ## Status
-Phase 0: Foundations (in progress). See [ADRs](adr/).
+Phase 0: Foundations ✅ complete. Phase 1: SaaS (Software as a Service) Core and Assets 🚧 in progress.
 
 ## Repository layout

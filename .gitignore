@@ -16,3 +16,4 @@ dist/
 .vs/
 *.user
 TestResults/
+adr/
