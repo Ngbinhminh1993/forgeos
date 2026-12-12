@@ -30,6 +30,21 @@ services:
       - "16686:16686"   # Jaeger web UI
       - "4317:4317"     # OTLP gRPC: your app sends traces here
       - "4318:4318"     # OTLP HTTP
-
+  host:
+    build:
+      context: ../../src/dotnet
+      dockerfile: ForgeOS.Host/Dockerfile
+    image: forgeos-host:dev
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+    ports:
+      - "5152:8080"   # your laptop 5152 -> container 8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
 volumes:
   pgdata:
