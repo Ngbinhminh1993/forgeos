@@ -28,4 +28,24 @@ public sealed class Tenant
 
         return new Tenant(Guid.CreateVersion7(), trimmed);
     }
+
+        public void Suspend()
+    {
+        if (Status == TenantStatus.Suspended)
+        {
+            throw new InvalidOperationException("Tenant is already suspended.");
+        }
+
+        Status = TenantStatus.Suspended;
+    }
+
+    public void Activate()
+    {
+        if (Status == TenantStatus.Active)
+        {
+            throw new InvalidOperationException("Tenant is already active.");
+        }
+
+        Status = TenantStatus.Active;
+    }
 }

@@ -29,4 +29,42 @@ public class TenantTests
 
         Assert.Throws<ArgumentException>(() => Tenant.Create(name));
     }
+
+        [Fact]
+    public void Suspend_active_tenant_makes_it_suspended()
+    {
+        var tenant = Tenant.Create("Kranji Machine Care");
+
+        tenant.Suspend();
+
+        Assert.Equal(TenantStatus.Suspended, tenant.Status);
+    }
+
+    [Fact]
+    public void Suspend_already_suspended_tenant_is_rejected()
+    {
+        var tenant = Tenant.Create("Kranji Machine Care");
+        tenant.Suspend();
+
+        Assert.Throws<InvalidOperationException>(() => tenant.Suspend());
+    }
+
+    [Fact]
+    public void Activate_suspended_tenant_makes_it_active()
+    {
+        var tenant = Tenant.Create("Kranji Machine Care");
+        tenant.Suspend();
+
+        tenant.Activate();
+
+        Assert.Equal(TenantStatus.Active, tenant.Status);
+    }
+
+    [Fact]
+    public void Activate_active_tenant_is_rejected()
+    {
+        var tenant = Tenant.Create("Kranji Machine Care");
+
+        Assert.Throws<InvalidOperationException>(() => tenant.Activate());
+    }
 }
