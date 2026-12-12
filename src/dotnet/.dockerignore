@@ -1,0 +1,9 @@
+# Build output from your laptop (the container builds its own)
+**/bin/
+**/obj/
+**/TestResults/
+
+# Editor files
+**/.vs/
+**/.vscode/
+**/*.user
