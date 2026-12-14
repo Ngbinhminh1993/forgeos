@@ -2,7 +2,7 @@ namespace ForgeOS.Modules.Tenancy.Domain;
 
 public sealed class Tenant
 {
-    public const int NameMaxLength = 100;
+    public const int NameMaxLength = Names.MaxLength;
 
     public Guid Id { get; }
     public string Name { get; }
@@ -17,19 +17,12 @@ public sealed class Tenant
 
     public static Tenant Create(string name)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        var normalized = Names.Normalize(name, nameof(name));
 
-        var trimmed = name.Trim();
-        if (trimmed.Length > NameMaxLength)
-        {
-            throw new ArgumentException(
-                $"Tenant name must be {NameMaxLength} characters or fewer.", nameof(name));
-        }
-
-        return new Tenant(Guid.CreateVersion7(), trimmed);
+        return new Tenant(Guid.CreateVersion7(), normalized);
     }
 
-        public void Suspend()
+    public void Suspend()
     {
         if (Status == TenantStatus.Suspended)
         {
