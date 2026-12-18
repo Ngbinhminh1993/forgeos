@@ -17,3 +17,7 @@ dist/
 *.user
 TestResults/
 adr/
+
+# Postman local workspace (holds test passwords)
+postman/
+.postman/

@@ -30,6 +30,16 @@ services:
       - "16686:16686"   # Jaeger web UI
       - "4317:4317"     # OTLP gRPC: your app sends traces here
       - "4318:4318"     # OTLP HTTP
+  
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.0
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+    ports:
+      - "${KEYCLOAK_PORT}:8080"   # Keycloak web page on your laptop
+
   host:
     build:
       context: ../../src/dotnet
