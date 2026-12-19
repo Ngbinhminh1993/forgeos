@@ -33,12 +33,14 @@ services:
   
   keycloak:
     image: quay.io/keycloak/keycloak:26.7.0
-    command: start-dev
+    command: start-dev --import-realm
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro   # realm file, read on start
     ports:
-      - "${KEYCLOAK_PORT}:8080"   # Keycloak web page on your laptop
+      - "${KEYCLOAK_PORT}:8080"
 
   host:
     build:
