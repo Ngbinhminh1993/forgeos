@@ -5,6 +5,9 @@ using System.Security.Claims;
 using ForgeOS.Host.Auth;
 using Microsoft.AspNetCore.Authentication;
 using ForgeOS.SharedKernel.Tenancy;
+using ForgeOS.Modules.Tenancy.Infrastructure;
+using Microsoft.EntityFrameworkCore;
+using ForgeOS.Host.Data;
 
 // ================================================================
 // 1) SETUP: put all the parts in the toolbox (builder.Services)
@@ -57,6 +60,15 @@ builder.Services.AddSingleton<IClaimsTransformation, KeycloakRolesTransformation
 // Same object behind both names: the Host writes TenantContext, everyone else reads ITenantContext.
 builder.Services.AddScoped<TenantContext>();
 builder.Services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
+
+// 🚪 The doorman: one per request, because he reads this request's sticky note.
+builder.Services.AddScoped<TenantConnectionInterceptor>();
+
+// 🗄️ The tenancy filing cabinet, opened as the WORKER (forgeos_app), so RLS applies,
+// with the doorman pinning the company note on every connection.
+builder.Services.AddDbContext<TenancyDbContext>((sp, o) => o
+    .UseNpgsql(builder.Configuration.GetConnectionString("App"))
+    .AddInterceptors(sp.GetRequiredService<TenantConnectionInterceptor>()));
 
 // 🚪 Door rules (authorization = "are you ALLOWED here?")
 // A policy is a named rule. Endpoints ask for the name, so the rule lives in one place.
@@ -112,6 +124,13 @@ app.MapGet("/admin/ping", () => "Hello, admin").RequireAuthorization(Policies.Te
 
 // Door for company members only: no card -> 401, card without tenant_id -> 403
 app.MapGet("/tenant/ping", (ITenantContext tenant) => $"Hello, tenant {tenant.TenantId}")
+    .RequireAuthorization(Policies.TenantMember);
+
+// 🏭 Workshops of MY company. No Where() on purpose: the database (RLS) does the filtering.
+app.MapGet("/organizations", async (TenancyDbContext db) =>
+        await db.Organizations.AsNoTracking()
+            .Select(o => new { o.Id, o.Name })
+            .ToListAsync())
     .RequireAuthorization(Policies.TenantMember);
 
 app.Run();

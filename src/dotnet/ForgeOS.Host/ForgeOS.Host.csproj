@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ForgeOS.SharedKernel\ForgeOS.SharedKernel.csproj" />
+    <ProjectReference Include="..\Modules\Tenancy\ForgeOS.Modules.Tenancy\ForgeOS.Modules.Tenancy.csproj" />
   </ItemGroup>
 
   <ItemGroup>
