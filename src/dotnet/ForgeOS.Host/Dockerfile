@@ -5,6 +5,7 @@ WORKDIR /src
 # 1a. Project files only, then restore (cached until a .csproj changes)
 COPY ForgeOS.Host/ForgeOS.Host.csproj ForgeOS.Host/
 COPY ForgeOS.SharedKernel/ForgeOS.SharedKernel.csproj ForgeOS.SharedKernel/
+COPY Modules/Tenancy/ForgeOS.Modules.Tenancy/ForgeOS.Modules.Tenancy.csproj Modules/Tenancy/ForgeOS.Modules.Tenancy/
 RUN dotnet restore ForgeOS.Host/ForgeOS.Host.csproj
 
 # 1b. Now the code, then publish
